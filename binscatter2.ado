@@ -37,6 +37,8 @@ syntax varlist(min=2 numeric) [if] [in] [aweight fweight], ///
 	COLors(string asis) ///
 	MColors(string asis) ///
 	LColors(string asis) ///
+	LPATtern(string asis) ///
+	LWidth(string asis) ///
 	Msymbols(string) ///
 	savegraph(string) ///
 	savedata(string) ///
@@ -816,6 +818,8 @@ if `"`lcolors'"'=="" {
 }
 local num_mcolor = wordcount(`"`mcolors'"')
 local num_lcolor = wordcount(`"`lcolors'"')
+local num_lpattern = wordcount(`"`lpattern'"')
+local num_lwidth  = wordcount(`"`lwidth'"')
 
 * Prepare connect & msymbol options
 if ("`linetype'"=="connect") local connect "c(l)"
@@ -873,6 +877,10 @@ foreach byval in `byvals' `noby' {
 
 		* Add options
 		local scatter_options `connect' mcolor("`: word `c' of `mcolors''") lcolor("`: word `c' of `lcolors''") `symbol_prefix'`: word `c' of `msymbols''`symbol_suffix'
+		local scatter_lpattern : word `c' of `lpattern'
+		if "`scatter_lpattern'"!="" local scatter_options `scatter_options' lpattern("`scatter_lpattern'")
+		local scatter_lwidth : word `c' of `lwidth'
+		if "`scatter_lwidth'"!="" local scatter_options `scatter_options' lwidth("`scatter_lwidth'")
 		local scatters `scatters', `scatter_options')
 		if "`savedata'"!="" local savedata_scatters `savedata_scatters', `scatter_options')
 
@@ -923,6 +931,11 @@ if inlist(`"`linetype'"',"lfit","qfit","logfit","expfit") {
 		foreach depvar of varlist `y_vars_r' {
 			local ++counter_depvar
 			local ++c
+			local fitstyle lcolor("`: word `c' of `lcolors''")
+			local fit_lpattern : word `c' of `lpattern'
+			if "`fit_lpattern'"!="" local fitstyle `fitstyle' lpattern("`fit_lpattern'")
+			local fit_lwidth : word `c' of `lwidth'
+			if "`fit_lwidth'"!="" local fitstyle `fitstyle' lwidth("`fit_lwidth'")
 
 			* Find lower and upper bounds for the fit line
 			matrix `fitline_bounds'[1,1] = `y`counter_depvar'_scatterpts'[1,`xind']
@@ -959,16 +972,16 @@ if inlist(`"`linetype'"',"lfit","qfit","logfit","expfit") {
 					local leftbound  = `fitline_bounds'[1,`counter_rd']
 					local rightbound = `fitline_bounds'[1,`counter_rd'+1]
 					if "`linetype'"=="lfit" {
-						local fits `fits' (function `coef_lin'*x+`coef_cons', range(`leftbound' `rightbound') lcolor("`: word `c' of `lcolors''"))
+						local fits `fits' (function `coef_lin'*x+`coef_cons', range(`leftbound' `rightbound') `fitstyle')
 					}
 					if "`linetype'"=="logfit" {
-						local fits `fits' (function `coef_lin'*log(x)+`coef_cons', range(`leftbound' `rightbound') lcolor("`: word `c' of `lcolors''"))
+						local fits `fits' (function `coef_lin'*log(x)+`coef_cons', range(`leftbound' `rightbound') `fitstyle')
 					}
 					if "`linetype'"=="expfit" {
-						local fits `fits' (function `coef_lin'*exp(x)+`coef_cons', range(`leftbound' `rightbound') lcolor("`: word `c' of `lcolors''"))
+						local fits `fits' (function `coef_lin'*exp(x)+`coef_cons', range(`leftbound' `rightbound') `fitstyle')
 					}
 					if "`linetype'"=="qfit" {
-						local fits `fits' (function `coef_quad'*x^2+`coef_lin'*x+`coef_cons', range(`leftbound' `rightbound') lcolor("`: word `c' of `lcolors''"))
+						local fits `fits' (function `coef_quad'*x^2+`coef_lin'*x+`coef_cons', range(`leftbound' `rightbound') `fitstyle')
 					}
 				}
 			}

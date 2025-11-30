@@ -58,6 +58,8 @@ where {varlist} is {it:y_1} [{it:y_2} [...]] {it:x}
 {synopt :{cmdab:col:ors(}{it:{help colorstyle}list}{cmd:)}}ordered list of colors{p_end}
 {synopt :{cmdab:mc:olors(}{it:{help colorstyle}list}{cmd:)}}overriding ordered list of colors for the markers{p_end}
 {synopt :{cmdab:lc:olors(}{it:{help colorstyle}list}{cmd:)}}overriding ordered list of colors for the lines{p_end}
+{synopt :{cmdab:lp:attern(}{it:{help linepatternstyle}list}{cmd:)}}ordered list of line patterns used for scatter connections and fit lines{p_end}
+{synopt :{cmdab:lw:idth(}{it:{help linewidthstyle}list}{cmd:)}}ordered list of line widths used for scatter connections and fit lines{p_end}
 {synopt :{cmdab:m:symbols(}{it:{help symbolstyle}list}{cmd:)}}ordered list of symbols{p_end}
 {synopt :{opt nograph}}do not display the graph{p_end}
 {synopt :{it:{help twoway_options}}}{help title options:titles}, {help legend option:legends}, {help axis options:axes}, added {help added line options:lines} and {help added text options:text},
